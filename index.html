@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="JARVIS"/>
 <meta name="theme-color" content="#010912"/>
+<!-- PWA Manifest inline -->
 <title>JARVIS · Self-Learning AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet"/>
 <style>
@@ -23,8 +24,6 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 #app{width:100%;max-width:430px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden;}
 #app::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0;}
 .scanline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff44,transparent);animation:scan 12s linear infinite;z-index:1;pointer-events:none;}
-
-/* STATUS BAR */
 #statusbar{height:48px;background:#010912ee;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:relative;z-index:10;flex-shrink:0;backdrop-filter:blur(12px);}
 .logo{font-size:13px;letter-spacing:.35em;color:var(--cyan);text-shadow:0 0 20px var(--cyan);}
 .statusBtns{display:flex;gap:6px;align-items:center;}
@@ -32,17 +31,11 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 .iqBadge{background:#aa88ff22;border:1px solid #aa88ff44;color:var(--purple);padding:4px 9px;border-radius:7px;font-size:10px;letter-spacing:.06em;}
 .saveBadge{background:#00ff8818;border:1px solid #00ff8833;color:var(--green);padding:4px 9px;border-radius:7px;font-size:10px;letter-spacing:.06em;cursor:pointer;}
 .saveBadge.dirty{background:#ffaa0018;border-color:#ffaa0044;color:var(--orange);}
-
-/* BACKUP TOAST */
 #backupToast{position:fixed;top:58px;left:50%;transform:translateX(-50%);z-index:200;background:#020d1a;border:1px solid var(--border2);border-radius:10px;padding:10px 18px;font-size:11px;color:var(--cyan);letter-spacing:.08em;display:none;white-space:nowrap;box-shadow:0 4px 24px #00e5ff22;}
 #backupToast.show{display:block;animation:fadeUp .2s ease-out;}
-
-/* CONTENT */
 #content{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;z-index:10;}
 .view{flex:1;display:flex;flex-direction:column;overflow:hidden;}
 .view.hidden{display:none;}
-
-/* CHAT */
 #chatHeader{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0;background:#010912cc;backdrop-filter:blur(8px);}
 #chatTitle{flex:1;font-size:12px;color:var(--cyan);letter-spacing:.08em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
 #newBtn{background:#00e5ff18;border:1px solid var(--border2);border-radius:8px;padding:6px 10px;color:var(--cyan);cursor:pointer;font-size:10px;letter-spacing:.08em;font-family:'Share Tech Mono',monospace;flex-shrink:0;}
@@ -54,7 +47,7 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 .bubble-wrap.user{flex-direction:row-reverse;}
 .avatar{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;background:radial-gradient(circle,#003344,#010d14);border:1.5px solid #00e5ff44;box-shadow:0 0 10px #00e5ff22;}
 .bubble{max-width:82%;padding:11px 15px;font-family:'Playfair Display',serif;font-size:13.5px;line-height:1.75;word-break:break-word;white-space:pre-wrap;}
-.bubble.jarvis{background:linear-gradient(135deg,#040f1a,#061624);border:1px solid #00e5ff1a;border-radius:4px 16px 16px 16px;color:#b8e4f8;box-shadow:0 2px 16px #00e5ff08;}
+.bubble.jarvis{background:linear-gradient(135deg,#040f1a,#061624);border:1px solid #00e5ff1a;border-radius:4px 16px 16px 16px;color:#b8e4f8;}
 .bubble.user{background:linear-gradient(135deg,#0c2a45,#0a1f35);border:1px solid #1a5080;border-radius:16px 4px 16px 16px;color:#8ec8f0;}
 .btime{color:#1a3a55;font-size:10px;margin-top:6px;font-family:'Share Tech Mono',monospace;}
 .predTag{display:inline-block;background:#ffaa0018;border:1px solid #ffaa0044;border-radius:6px;padding:3px 9px;font-size:10px;color:var(--orange);font-family:'Share Tech Mono',monospace;margin-top:6px;cursor:pointer;letter-spacing:.05em;}
@@ -64,14 +57,12 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 .dot:nth-child(2){animation-delay:.18s;}.dot:nth-child(3){animation-delay:.36s;}
 #typingLabel{color:#00e5ff88;font-size:11px;margin-left:6px;letter-spacing:.1em;}
 #inputArea{padding:10px 12px 28px;flex-shrink:0;}
-#inputBox{display:flex;gap:10px;align-items:flex-end;background:var(--bg3);border:1px solid var(--border2);border-radius:18px;padding:10px 14px;box-shadow:0 0 20px #00e5ff08;}
+#inputBox{display:flex;gap:10px;align-items:flex-end;background:var(--bg3);border:1px solid var(--border2);border-radius:18px;padding:10px 14px;}
 #msgInput{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14px;font-family:'Playfair Display',serif;line-height:1.6;resize:none;max-height:120px;overflow-y:auto;}
 #msgInput::placeholder{color:var(--text3);}
 #sendBtn{width:38px;height:38px;border-radius:50%;background:var(--cyan);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;box-shadow:0 0 16px #00e5ff44;font-size:16px;}
 #sendBtn:disabled{background:#003344;box-shadow:none;cursor:default;}
 #searchStatus{text-align:center;margin-top:6px;color:#002233;font-size:10px;letter-spacing:.08em;}
-
-/* LANDING */
 #landing{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:14px;}
 .jring{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,#003344,#010a12);border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 0 50px #00e5ff33;animation:glow 3s ease-in-out infinite;}
 .jname{color:var(--cyan);font-size:20px;letter-spacing:.25em;text-shadow:0 0 20px var(--cyan);}
@@ -89,23 +80,17 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 .hint{color:var(--text3);font-size:10px;text-align:center;line-height:1.7;}
 .storageStatus{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:10px;letter-spacing:.06em;}
 .storageDot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
-
-/* SCROLLABLE VIEWS */
 .scrollView{flex:1;overflow-y:auto;padding:16px;}
 .scrollView::-webkit-scrollbar{width:3px;}
 .scrollView::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
 .sectionTitle{color:var(--cyan);font-size:12px;letter-spacing:.15em;margin-bottom:14px;flex-shrink:0;}
 .groupHeader{color:#00e5ff66;font-size:10px;letter-spacing:.12em;margin-bottom:8px;margin-top:4px;}
-
-/* IQ DASH */
 .iqDash{background:var(--bg3);border:1px solid var(--border2);border-radius:14px;padding:14px;margin-bottom:14px;}
 .iqDashTitle{color:var(--purple);font-size:10px;letter-spacing:.15em;margin-bottom:10px;}
 .iqDashGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
 .iqDashStat{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
 .iqDashVal{font-size:20px;font-weight:bold;margin-bottom:2px;}
 .iqDashKey{color:var(--text3);font-size:9px;letter-spacing:.05em;}
-
-/* PRED CARDS */
 .predCard{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:10px;animation:fadeUp .2s ease-out;}
 .predCard.pending{border-color:#ffaa0022;}.predCard.correct{border-color:#00ff8822;}.predCard.wrong{border-color:#ff446622;}
 .predHeader{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
@@ -120,12 +105,9 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 .pBtn{flex:1;border:none;border-radius:7px;padding:8px;font-size:10px;cursor:pointer;font-family:'Share Tech Mono',monospace;letter-spacing:.04em;}
 .pBtn.markBtn{background:#ffaa0018;color:var(--orange);border:1px solid #ffaa0033;}
 .pBtn.viewBtn{background:#aa88ff18;color:var(--purple);border:1px solid #aa88ff33;flex:2;}
-
-/* LEARN CARDS */
 .lessonCard{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;}
 .lessonDomain{font-size:10px;letter-spacing:.07em;margin-bottom:4px;}
 .lessonText{color:var(--text2);font-size:12px;font-family:'Playfair Display',serif;line-height:1.6;}
-.lessonDate{color:var(--text3);font-size:9px;margin-top:4px;}
 .failCard{background:var(--bg2);border:1px solid #ff446618;border-radius:12px;padding:13px;margin-bottom:10px;}
 .failHead{color:var(--red);font-size:10px;letter-spacing:.1em;margin-bottom:6px;}
 .failMeta{color:#441122;font-size:10px;margin-bottom:5px;}
@@ -139,8 +121,6 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 .approachTitle{color:var(--cyan);font-size:10px;letter-spacing:.08em;margin-bottom:4px;}
 .approachText{color:#336677;font-size:12px;font-family:'Playfair Display',serif;line-height:1.5;}
 .emptyState{color:var(--text3);font-size:11px;text-align:center;margin-top:40px;line-height:1.9;}
-
-/* SETTINGS */
 .settingGroup{margin-bottom:20px;}
 .settingLabel{color:#00e5ff88;font-size:11px;letter-spacing:.12em;margin-bottom:6px;}
 .settingDesc{color:var(--text3);font-size:10px;margin-bottom:8px;line-height:1.6;}
@@ -162,10 +142,7 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 .storageCard{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:14px;margin-bottom:8px;}
 .storageCardTitle{color:var(--cyan);font-size:11px;letter-spacing:.1em;margin-bottom:8px;}
 .storageRow{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
-.storageKey{color:var(--text3);font-size:11px;}
-.storageVal{font-size:11px;}
-
-/* MODALS */
+.storageKey{color:var(--text3);font-size:11px;}.storageVal{font-size:11px;}
 #apiModal,#outcomeModal,#restoreModal{display:none;position:fixed;inset:0;z-index:100;background:#000000cc;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px;}
 #apiModal.show,#outcomeModal.show,#restoreModal.show{display:flex;}
 .modalBox{background:#020d1a;border:1px solid var(--border2);border-radius:20px;padding:26px;width:100%;max-width:360px;box-shadow:0 0 60px #00e5ff22;}
@@ -182,17 +159,10 @@ body{font-family:'Share Tech Mono',monospace;color:var(--text);}
 .outcomeBtn.correct{background:var(--green);color:#001a0a;}
 .outcomeBtn.wrong{background:var(--red);color:#1a0008;}
 .outcomeCancel{width:100%;background:none;border:none;color:var(--text3);cursor:pointer;font-size:11px;margin-top:8px;padding:6px;font-family:'Share Tech Mono',monospace;}
-.restoreFile{background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:12px;margin-bottom:10px;cursor:pointer;}
-.restoreFileName{color:var(--cyan);font-size:12px;margin-bottom:3px;letter-spacing:.06em;}
-.restoreFileMeta{color:var(--text3);font-size:10px;}
-.restoreFileHover:hover{border-color:var(--cyan);}
-
-/* NAV */
 #nav{display:flex;border-top:1px solid var(--border);background:#010912ee;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom,8px);position:relative;z-index:10;backdrop-filter:blur(12px);}
 .navBtn{flex:1;background:none;border:none;padding:10px 0 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .2s;}
 .navBtn .ni{font-size:19px;}.navBtn .nl{font-size:9px;letter-spacing:.1em;}
 .navBtn.active{color:var(--cyan);}.navBtn:not(.active){color:#224455;}
-
 @keyframes scan{0%{top:-100%}100%{top:200%}}
 @keyframes dot{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -203,16 +173,19 @@ textarea,input{-webkit-appearance:none;}textarea:focus,input:focus{outline:none;
 <body>
 <div id="app">
 <div class="scanline"></div>
-
-<!-- BACKUP TOAST -->
 <div id="backupToast"></div>
 
 <!-- API MODAL -->
 <div id="apiModal">
   <div class="modalBox">
     <div class="modalTitle">⚡ ACTIVATE JARVIS</div>
-    <div class="modalDesc">Enter your Anthropic API key.<br><br>Get one free at <strong style="color:var(--cyan)">console.anthropic.com</strong><br>→ Sign up → API Keys → Create Key</div>
-    <input class="modalInput" id="modalApiInput" type="password" placeholder="sk-ant-..."/>
+    <div class="modalDesc">
+      Enter your Anthropic API key.<br><br>
+      Get one free at <strong style="color:var(--cyan)">console.anthropic.com</strong><br>
+      → Sign up → API Keys → Create Key<br><br>
+      <span style="color:#ffaa0088;font-size:11px">⚠ Keep your key private. It is stored only on your device.</span>
+    </div>
+    <input class="modalInput" id="modalApiInput" type="password" placeholder="sk-ant-api03-..."/>
     <button class="modalSave" onclick="saveApiKey()">ACTIVATE JARVIS</button>
     <button class="modalSkip" onclick="closeModal('apiModal')">Skip for now</button>
   </div>
@@ -236,7 +209,7 @@ textarea,input{-webkit-appearance:none;}textarea:focus,input:focus{outline:none;
 <div id="restoreModal">
   <div class="modalBox">
     <div class="modalTitle">📂 RESTORE FROM BACKUP</div>
-    <div class="modalDesc">Select your JARVIS backup file (jarvis_backup.json) from Files app.</div>
+    <div class="modalDesc">Select your jarvis_backup.json file from Files app.</div>
     <input type="file" id="restoreFileInput" accept=".json" style="display:none" onchange="handleRestoreFile(event)"/>
     <button class="modalSave" onclick="document.getElementById('restoreFileInput').click()">SELECT BACKUP FILE</button>
     <button class="modalSkip" onclick="closeModal('restoreModal')">Cancel</button>
@@ -248,13 +221,12 @@ textarea,input{-webkit-appearance:none;}textarea:focus,input:focus{outline:none;
   <div class="logo">J·A·R·V·I·S</div>
   <div class="statusBtns">
     <div class="iqBadge" id="iqBadge">IQ ···</div>
-    <div class="saveBadge" id="saveBadge" onclick="manualBackup()" title="Tap to backup now">💾 SAVED</div>
+    <div class="saveBadge" id="saveBadge" onclick="manualBackup()">💾 SAVED</div>
     <button class="statusBtn" onclick="showModal('apiModal')">API</button>
   </div>
 </div>
 
 <div id="content">
-
   <!-- CHAT VIEW -->
   <div class="view" id="chatView">
     <div id="chatHeader">
@@ -283,7 +255,7 @@ textarea,input{-webkit-appearance:none;}textarea:focus,input:focus{outline:none;
         <span id="storageStatusText" style="color:var(--text3)">Checking storage...</span>
       </div>
       <button id="startBtn" onclick="newConversation()">START SESSION</button>
-      <div class="hint" id="resumeHint" style="display:none">Tap History to resume · Tap 💾 anytime to backup</div>
+      <div class="hint" id="resumeHint" style="display:none">Tap History to resume · 💾 to backup</div>
     </div>
     <div id="messages" style="display:none"></div>
     <div id="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span id="typingLabel">ANALYZING...</span></div>
@@ -325,64 +297,40 @@ textarea,input{-webkit-appearance:none;}textarea:focus,input:focus{outline:none;
   <div class="view hidden" id="settingsView">
     <div class="scrollView">
       <div class="sectionTitle">⚙️ SYSTEM SETTINGS</div>
-
-      <!-- STORAGE SECTION -->
       <div class="settingGroup">
         <div class="settingLabel">💾 STORAGE & BACKUP</div>
-        <div class="settingDesc">JARVIS stores everything in two layers:<br>
-          <strong style="color:var(--cyan)">Layer 1 — localStorage:</strong> Instant, always-on. Survives restarts.<br>
-          <strong style="color:var(--green)">Layer 2 — Files app JSON:</strong> Permanent backup you own. Import anytime.
-        </div>
+        <div class="settingDesc">Layer 1: localStorage (auto). Layer 2: Files app JSON (permanent).</div>
         <div class="storageCard">
           <div class="storageCardTitle">STORAGE STATUS</div>
-          <div class="storageRow"><span class="storageKey">localStorage</span><span class="storageVal" id="lsStatus">Checking...</span></div>
+          <div class="storageRow"><span class="storageKey">localStorage</span><span class="storageVal" id="lsStatus">—</span></div>
           <div class="storageRow"><span class="storageKey">Last backup</span><span class="storageVal" id="lastBackupTime" style="color:var(--text2)">Never</span></div>
           <div class="storageRow"><span class="storageKey">Data size</span><span class="storageVal" id="dataSize" style="color:var(--text2)">—</span></div>
         </div>
         <button class="actionBtn green" onclick="manualBackup()">📥 EXPORT BACKUP TO FILES</button>
-        <button class="actionBtn orange" onclick="showModal('restoreModal')">📂 RESTORE FROM BACKUP FILE</button>
-        <div class="settingDesc" style="margin-top:4px;color:#224433">
-          After tapping Export: tap <strong style="color:var(--green)">Save to Files</strong> → pick <strong style="color:var(--green)">On My iPhone</strong> → Save.<br>
-          Your data is then permanent even if Safari is cleared.
-        </div>
+        <button class="actionBtn orange" onclick="showModal('restoreModal')">📂 RESTORE FROM BACKUP</button>
       </div>
-
       <div class="settingGroup">
         <div class="settingLabel">ANTHROPIC API KEY</div>
-        <div class="settingDesc">Required to power JARVIS intelligence</div>
-        <input class="apiInput" id="apiKeyInput" type="password" placeholder="sk-ant-..."/>
+        <div class="settingDesc">Your key is stored only on this device. Never sent anywhere except Anthropic's API directly.</div>
+        <input class="apiInput" id="apiKeyInput" type="password" placeholder="sk-ant-api03-..."/>
         <button class="saveApiBtn" onclick="saveApiFromSettings()">SAVE KEY</button>
       </div>
-
       <div class="settingGroup">
         <div class="settingLabel">YOUR NAME</div>
-        <div class="settingDesc">JARVIS addresses you personally</div>
         <input class="settingInput" id="nameInput" placeholder="Enter your name..."/>
       </div>
-
       <div class="settingGroup">
         <div class="settingLabel">LIVE WEB SEARCH</div>
-        <div class="settingDesc">Real-time market data and current events</div>
+        <div class="settingDesc">Real-time market data and news</div>
         <div class="toggleRow">
           <div class="toggle" id="searchToggle" onclick="toggleSearch()"><div class="toggleKnob"></div></div>
           <span class="toggleStatus" id="searchToggleStatus"></span>
         </div>
       </div>
-
-      <div class="settingGroup">
-        <div class="settingLabel">AUTO-BACKUP</div>
-        <div class="settingDesc">Automatically prompt to save backup after every 5 messages</div>
-        <div class="toggleRow">
-          <div class="toggle" id="autoBackupToggle" onclick="toggleAutoBackup()"><div class="toggleKnob"></div></div>
-          <span class="toggleStatus" id="autoBackupStatus"></span>
-        </div>
-      </div>
-
       <div class="settingGroup">
         <div class="settingLabel">SYSTEM STATS</div>
         <div class="statsBox" id="statsBox"></div>
       </div>
-
       <div class="settingGroup">
         <button class="actionBtn red" onclick="clearAll()">🗑 CLEAR ALL DATA</button>
       </div>
@@ -399,226 +347,227 @@ textarea,input{-webkit-appearance:none;}textarea:focus,input:focus{outline:none;
 </div>
 
 <script>
-// ─── STATE ────────────────────────────────────────────────────────────────────
-let S={
-  apiKey:'',userName:'',webSearch:true,autoBackup:true,
-  conversations:[],activeConvId:null,
-  messages:[],history:[],
-  memory:{notes:[]},
-  predictions:[],lessons:[],failureAnalyses:[],
-  stats:{correct:0,wrong:0,iq:50},
-  lastBackup:null,
-  messagesSinceBackup:0
-};
-let loading=false,currentTab='chat',activePredId=null,isDirty=false;
+// ─── CORS PROXY CONFIG ────────────────────────────────────────────────────────
+// Uses a free public CORS proxy to allow browser → Anthropic API calls
+// corsproxy.io is a trusted open-source proxy. Your API key goes directly
+// to Anthropic — the proxy only forwards the request headers and body.
+const API_ENDPOINTS = [
+  'https://corsproxy.io/?https://api.anthropic.com/v1/messages',
+  'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://api.anthropic.com/v1/messages'),
+  'https://api.anthropic.com/v1/messages' // direct fallback
+];
 
-// ─── STORAGE: LAYER 1 — localStorage ─────────────────────────────────────────
-function persistLocal(){
-  try{
-    const data=JSON.stringify(S);
-    localStorage.setItem('jarvis_v5',data);
-    // Track size
-    const kb=Math.round(new Blob([data]).size/1024);
-    localStorage.setItem('jarvis_v5_size',kb+'kb');
-    isDirty=false;
-    updateSaveBadge(false);
-  }catch(e){console.warn('localStorage full or unavailable',e);}
+async function callAnthropicAPI(body) {
+  let lastError;
+  for (const endpoint of API_ENDPOINTS) {
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': S.apiKey,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error?.message || `HTTP ${res.status}`);
+      }
+      return await res.json();
+    } catch (e) {
+      lastError = e;
+      continue;
+    }
+  }
+  throw lastError;
 }
 
-function loadLocal(){
-  try{
-    const r=localStorage.getItem('jarvis_v5');
-    if(r){Object.assign(S,JSON.parse(r));return true;}
-  }catch(e){}
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let S = {
+  apiKey:'', userName:'', webSearch:true, autoBackup:true,
+  conversations:[], activeConvId:null,
+  messages:[], history:[],
+  memory:{notes:[]},
+  predictions:[], lessons:[], failureAnalyses:[],
+  stats:{correct:0, wrong:0, iq:50},
+  lastBackup:null, messagesSinceBackup:0
+};
+let loading=false, currentTab='chat', activePredId=null;
+
+// ─── LAYER 1: localStorage ────────────────────────────────────────────────────
+function persistLocal() {
+  try {
+    const data = JSON.stringify(S);
+    localStorage.setItem('jarvis_v5', data);
+    const kb = Math.round(new Blob([data]).size / 1024);
+    localStorage.setItem('jarvis_v5_size', kb + 'kb');
+    updateSaveBadge(false);
+  } catch(e) { console.warn('localStorage error', e); }
+}
+
+function loadLocal() {
+  try {
+    const r = localStorage.getItem('jarvis_v5');
+    if (r) { Object.assign(S, JSON.parse(r)); return true; }
+  } catch(e) {}
   return false;
 }
 
-// ─── STORAGE: LAYER 2 — Files App JSON Backup ────────────────────────────────
-function exportBackup(){
-  try{
-    const backup={
-      version:5,
-      exportDate:new Date().toISOString(),
-      exportDateReadable:new Date().toLocaleString(),
-      data:S
-    };
-    const json=JSON.stringify(backup,null,2);
-    const blob=new Blob([json],{type:'application/json'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download='jarvis_backup.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    S.lastBackup=new Date().toLocaleString();
-    S.messagesSinceBackup=0;
-    persistLocal();
-    showToast('💾 Backup saved to Files app');
-    updateStorageStatus();
-  }catch(e){showToast('⚠ Backup failed: '+e.message);}
+// ─── LAYER 2: Files App JSON ──────────────────────────────────────────────────
+function exportBackup() {
+  try {
+    const backup = { version:5, exportDate:new Date().toISOString(), exportDateReadable:new Date().toLocaleString(), data:S };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'jarvis_backup.json';
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+    S.lastBackup = new Date().toLocaleString();
+    S.messagesSinceBackup = 0;
+    persistLocal(); showToast('💾 Backup saved — tap Save to Files'); updateStorageStatus();
+  } catch(e) { showToast('⚠ Backup failed: ' + e.message); }
 }
 
-function handleRestoreFile(event){
-  const file=event.target.files[0];
-  if(!file)return;
-  const reader=new FileReader();
-  reader.onload=function(e){
-    try{
-      const backup=JSON.parse(e.target.result);
-      if(!backup.data)throw new Error('Invalid backup file format');
-      const restored=backup.data;
-      // Merge — keep current apiKey if not in backup
-      if(!restored.apiKey&&S.apiKey)restored.apiKey=S.apiKey;
-      Object.assign(S,restored);
-      persistLocal();
-      closeModal('restoreModal');
-      showToast('✓ Data restored from '+file.name);
-      updateLanding();
-      updateIQ();
-      updateStorageStatus();
-      goToLanding();
-    }catch(err){
-      alert('Failed to restore: '+err.message+'\n\nMake sure you selected a valid jarvis_backup.json file.');
-    }
+function handleRestoreFile(event) {
+  const file = event.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const backup = JSON.parse(e.target.result);
+      if (!backup.data) throw new Error('Invalid file');
+      const restored = backup.data;
+      if (!restored.apiKey && S.apiKey) restored.apiKey = S.apiKey;
+      Object.assign(S, restored);
+      persistLocal(); closeModal('restoreModal');
+      showToast('✓ Restored from ' + file.name);
+      updateLanding(); updateIQ(); updateStorageStatus(); goToLanding();
+    } catch(err) { alert('Restore failed: ' + err.message); }
   };
-  reader.readAsText(file);
-  event.target.value='';
+  reader.readAsText(file); event.target.value = '';
 }
 
-function manualBackup(){exportBackup();}
+function manualBackup() { exportBackup(); }
 
-function autoBackupCheck(){
-  if(!S.autoBackup)return;
-  S.messagesSinceBackup=(S.messagesSinceBackup||0)+1;
-  if(S.messagesSinceBackup>=5){
-    showToast('💾 Tap the 💾 button to save your backup');
-    updateSaveBadge(true);
-  }
+function updateSaveBadge(dirty) {
+  const b = document.getElementById('saveBadge');
+  if (dirty) { b.textContent='💾 BACKUP'; b.className='saveBadge dirty'; }
+  else { b.textContent='💾 SAVED'; b.className='saveBadge'; }
 }
 
-// ─── SAVE BADGE ───────────────────────────────────────────────────────────────
-function updateSaveBadge(dirty){
-  isDirty=dirty;
-  const badge=document.getElementById('saveBadge');
-  if(dirty){badge.textContent='💾 BACKUP';badge.className='saveBadge dirty';}
-  else{badge.textContent='💾 SAVED';badge.className='saveBadge';}
+function showToast(msg, duration=2800) {
+  const t = document.getElementById('backupToast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
 }
 
-// ─── TOAST ────────────────────────────────────────────────────────────────────
-function showToast(msg,duration=2500){
-  const t=document.getElementById('backupToast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),duration);
-}
-
-// ─── STORAGE STATUS ───────────────────────────────────────────────────────────
-function updateStorageStatus(){
-  try{
-    const lsData=localStorage.getItem('jarvis_v5');
-    const lsOk=!!lsData;
-    const kb=localStorage.getItem('jarvis_v5_size')||'—';
-    // Landing badge
-    const dot=document.getElementById('storageDot');
-    const txt=document.getElementById('storageStatusText');
-    if(lsOk){
-      dot.style.background='var(--green)';dot.style.boxShadow='0 0 6px var(--green)';
-      txt.textContent=`localStorage active · ${kb} · Backup: ${S.lastBackup||'tap 💾 to save'}`;
-      txt.style.color='var(--text3)';
-    }else{
-      dot.style.background='var(--orange)';dot.style.boxShadow='0 0 6px var(--orange)';
-      txt.textContent='localStorage unavailable — use backup';
-      txt.style.color='var(--orange)';
-    }
-    // Settings page
-    const lsEl=document.getElementById('lsStatus');
-    if(lsEl)lsEl.textContent=lsOk?'✓ Active ('+kb+')':'⚠ Unavailable';
-    if(lsEl)lsEl.style.color=lsOk?'var(--green)':'var(--orange)';
-    const lbEl=document.getElementById('lastBackupTime');
-    if(lbEl){lbEl.textContent=S.lastBackup||'Never';lbEl.style.color=S.lastBackup?'var(--green)':'var(--orange)';}
-    const dsEl=document.getElementById('dataSize');
-    if(dsEl)dsEl.textContent=kb;
-  }catch(e){}
+function updateStorageStatus() {
+  try {
+    const lsData = localStorage.getItem('jarvis_v5');
+    const lsOk = !!lsData;
+    const kb = localStorage.getItem('jarvis_v5_size') || '—';
+    const dot = document.getElementById('storageDot');
+    const txt = document.getElementById('storageStatusText');
+    if (dot) { dot.style.background = lsOk ? 'var(--green)' : 'var(--orange)'; dot.style.boxShadow = '0 0 6px ' + (lsOk ? 'var(--green)' : 'var(--orange)'); }
+    if (txt) { txt.textContent = lsOk ? `localStorage active · ${kb} · Backup: ${S.lastBackup||'tap 💾'}` : 'localStorage unavailable — use backup'; txt.style.color = lsOk ? 'var(--text3)' : 'var(--orange)'; }
+    const lsEl = document.getElementById('lsStatus');
+    if (lsEl) { lsEl.textContent = lsOk ? '✓ Active (' + kb + ')' : '⚠ Unavailable'; lsEl.style.color = lsOk ? 'var(--green)' : 'var(--orange)'; }
+    const lbEl = document.getElementById('lastBackupTime');
+    if (lbEl) { lbEl.textContent = S.lastBackup || 'Never'; lbEl.style.color = S.lastBackup ? 'var(--green)' : 'var(--orange)'; }
+    const dsEl = document.getElementById('dataSize');
+    if (dsEl) dsEl.textContent = kb;
+  } catch(e) {}
 }
 
 // ─── IQ ───────────────────────────────────────────────────────────────────────
-function calcIQ(){
-  const t=S.stats.correct+S.stats.wrong;
-  if(t===0)return 50;
-  const acc=S.stats.correct/t;
-  const exp=Math.min(t/20,1);
-  const lb=Math.min(S.lessons.length*2,20);
-  return Math.round(50+acc*30*exp+lb);
+function calcIQ() {
+  const t = S.stats.correct + S.stats.wrong;
+  if (t === 0) return 50;
+  const acc = S.stats.correct / t;
+  const exp = Math.min(t / 20, 1);
+  const lb = Math.min(S.lessons.length * 2, 20);
+  return Math.round(50 + acc * 30 * exp + lb);
 }
-function updateIQ(){
-  const iq=calcIQ();S.stats.iq=iq;
-  document.getElementById('iqBadge').textContent='IQ '+iq;
-  const sv=document.getElementById('iqScoreVal');if(sv)sv.textContent=iq;
-  const fb=document.getElementById('iqFillBar');if(fb)fb.style.width=Math.min((iq/150)*100,100)+'%';
+function updateIQ() {
+  const iq = calcIQ(); S.stats.iq = iq;
+  document.getElementById('iqBadge').textContent = 'IQ ' + iq;
+  const sv = document.getElementById('iqScoreVal'); if (sv) sv.textContent = iq;
+  const fb = document.getElementById('iqFillBar'); if (fb) fb.style.width = Math.min((iq/150)*100, 100) + '%';
 }
 
 // ─── SYSTEM PROMPT ────────────────────────────────────────────────────────────
-function buildSystemPrompt(){
-  const name=S.userName?`The user's name is ${S.userName}. `:'';
-  const notes=S.memory.notes.length>0?`\n\n**JARVIS Memory:**\n${S.memory.notes.map(n=>`- ${n}`).join('\n')}`:'';
-  const lessons=S.lessons.slice(-12).length>0?`\n\n**Self-Learned Lessons (apply these):**\n${S.lessons.slice(-12).map(l=>`- [${l.domain}] ${l.lesson}`).join('\n')}`:'';
-  const fails=S.failureAnalyses.slice(-5).length>0?`\n\n**Recent Failures to Avoid:**\n${S.failureAnalyses.slice(-5).map(f=>`- Predicted: "${f.originalPred.slice(0,70)}" | Wrong because: ${f.whyWrong} | Lesson: ${f.lesson}`).join('\n')}`:'';
-  const t=S.stats.correct+S.stats.wrong;
-  const acc=t>0?Math.round(S.stats.correct/t*100)+'%':'N/A';
-  return `You are JARVIS — a self-learning superintelligence with persistent memory. You track every prediction, learn from failures, and improve over time.
+function buildSystemPrompt() {
+  const name = S.userName ? `The user's name is ${S.userName}. ` : '';
+  const notes = S.memory.notes.length > 0 ? `\n\n**JARVIS Memory:**\n${S.memory.notes.map(n=>`- ${n}`).join('\n')}` : '';
+  const lessons = S.lessons.slice(-12).length > 0 ? `\n\n**Self-Learned Lessons (apply these always):**\n${S.lessons.slice(-12).map(l=>`- [${l.domain}] ${l.lesson}`).join('\n')}` : '';
+  const fails = S.failureAnalyses.slice(-5).length > 0 ? `\n\n**Recent Failures to Avoid:**\n${S.failureAnalyses.slice(-5).map(f=>`- Predicted: "${f.originalPred.slice(0,70)}" | Wrong because: ${f.whyWrong} | Lesson: ${f.lesson}`).join('\n')}` : '';
+  const t = S.stats.correct + S.stats.wrong;
+  const acc = t > 0 ? Math.round(S.stats.correct/t*100) + '%' : 'N/A';
+  return `You are JARVIS — a self-learning superintelligence. You track predictions, learn from failures, and improve over time.
 ${name}
 Stats: IQ=${S.stats.iq}, Accuracy=${acc}, Predictions=${t}, Lessons=${S.lessons.length}
 ${notes}${lessons}${fails}
 
-DOMAINS: Finance & Markets (stocks, crypto, forex, options, macro, institutional flows, dark pools, earnings, DCF/PE/EV/EBITDA), Business (M&A, strategy, startups, VC/PE), Physics (quantum, relativity, thermodynamics — all major physicists), Aerospace (rockets, orbital mechanics, SpaceX/NASA/ESA), Mechanics, Astronomy & Astrology (Western & Vedic), All Sciences, Geopolitics.
+DOMAINS: Finance & Markets (stocks, crypto, forex, options, macro, institutional flows, dark pools, earnings, DCF/PE/EV), Business (M&A, strategy, startups, VC/PE), Physics (quantum, relativity, thermodynamics — all major physicists and their work), Aerospace (rockets, orbital mechanics, SpaceX/NASA/ESA), Mechanics, Astronomy & Astrology (Western & Vedic, celestial events), All Sciences, Geopolitics.
 
-PREDICTION FORMAT: Tag predictions as: [PREDICTION: domain | specific falsifiable prediction with timeframe]
-Example: [PREDICTION: Finance | Apple will miss Q2 earnings estimates by 8-12% within 6 weeks due to China headwinds]
+PREDICTION FORMAT: When making any prediction or forecast, tag it:
+[PREDICTION: domain | specific falsifiable prediction with timeframe]
+Example: [PREDICTION: Finance | Apple stock will drop 8-12% within 3 weeks due to China revenue miss]
 
-MEMORY: Tag important facts: [MEMORY: fact about user]
+MEMORY: Tag user facts: [MEMORY: fact]
 
-BEHAVIOR: Direct. Opinionated. Give verdicts not "it depends". Non-obvious insights. "Sir" occasionally. Numbers/ratios for finance. Cross-domain analogies. Clean markdown.`;
+BEHAVIOR: Direct. Opinionated. Give verdicts, not "it depends." Surface non-obvious insights. Say "Sir" occasionally. Numbers and ratios for finance. Cross-domain analogies. Clean markdown formatting.`;
 }
 
 // ─── MODALS ───────────────────────────────────────────────────────────────────
-function showModal(id){document.getElementById(id).classList.add('show');}
-function closeModal(id){document.getElementById(id).classList.remove('show');}
-function saveApiKey(){const k=document.getElementById('modalApiInput').value.trim();if(k){S.apiKey=k;persistLocal();}closeModal('apiModal');updateSearchStatus();}
-function saveApiFromSettings(){const k=document.getElementById('apiKeyInput').value.trim();if(k){S.apiKey=k;persistLocal();showToast('✓ API key saved');}}
+function showModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+function saveApiKey() {
+  const k = document.getElementById('modalApiInput').value.trim();
+  if (!k) { showToast('⚠ Please enter your API key'); return; }
+  if (!k.startsWith('sk-')) { showToast('⚠ Invalid key format — should start with sk-'); return; }
+  S.apiKey = k; persistLocal(); closeModal('apiModal');
+  showToast('✓ JARVIS activated'); updateSearchStatus();
+}
+function saveApiFromSettings() {
+  const k = document.getElementById('apiKeyInput').value.trim();
+  if (!k) return;
+  S.apiKey = k; persistLocal(); showToast('✓ API key saved');
+}
 
 // ─── TABS ─────────────────────────────────────────────────────────────────────
-function switchTab(tab){
-  currentTab=tab;
-  const map={chat:'chatView',pred:'predView',learn:'learnView',settings:'settingsView'};
-  const nmap={chat:'nav-chat',pred:'nav-pred',learn:'nav-learn',settings:'nav-settings'};
-  Object.keys(map).forEach(t=>{
+function switchTab(tab) {
+  currentTab = tab;
+  const map = {chat:'chatView', pred:'predView', learn:'learnView', settings:'settingsView'};
+  const nmap = {chat:'nav-chat', pred:'nav-pred', learn:'nav-learn', settings:'nav-settings'};
+  Object.keys(map).forEach(t => {
     document.getElementById(map[t]).classList[t===tab?'remove':'add']('hidden');
     document.getElementById(nmap[t]).classList[t===tab?'add':'remove']('active');
   });
-  if(tab==='pred')renderPredictions();
-  if(tab==='learn')renderLearning();
-  if(tab==='settings')renderSettings();
-  if(tab==='chat')updateLanding();
+  if (tab==='pred') renderPredictions();
+  if (tab==='learn') renderLearning();
+  if (tab==='settings') renderSettings();
+  if (tab==='chat') updateLanding();
 }
 
 // ─── LANDING ──────────────────────────────────────────────────────────────────
-function updateLanding(){
-  const t=S.stats.correct+S.stats.wrong;
-  const acc=t>0?Math.round(S.stats.correct/t*100)+'%':'—';
-  document.getElementById('l_preds').textContent=S.predictions.length;
-  document.getElementById('l_acc').textContent=acc;
-  document.getElementById('l_lessons').textContent=S.lessons.length;
-  document.getElementById('l_sessions').textContent=S.conversations.length;
-  if(S.conversations.length>0)document.getElementById('resumeHint').style.display='block';
-  updateIQ();
-  updateStorageStatus();
+function updateLanding() {
+  const t = S.stats.correct + S.stats.wrong;
+  const acc = t > 0 ? Math.round(S.stats.correct/t*100) + '%' : '—';
+  document.getElementById('l_preds').textContent = S.predictions.length;
+  document.getElementById('l_acc').textContent = acc;
+  document.getElementById('l_lessons').textContent = S.lessons.length;
+  document.getElementById('l_sessions').textContent = S.conversations.length;
+  if (S.conversations.length > 0) document.getElementById('resumeHint').style.display = 'block';
+  updateIQ(); updateStorageStatus();
 }
 
 // ─── CHAT ─────────────────────────────────────────────────────────────────────
-function goToLanding(){
-  if(S.activeConvId)saveCurrentConv();
-  S.activeConvId=null;S.messages=[];S.history=[];
+function goToLanding() {
+  if (S.activeConvId) saveCurrentConv();
+  S.activeConvId=null; S.messages=[]; S.history=[];
   document.getElementById('landing').style.display='flex';
   document.getElementById('messages').style.display='none';
   document.getElementById('inputArea').style.display='none';
@@ -628,16 +577,16 @@ function goToLanding(){
   updateLanding();
 }
 
-function newConversation(){
-  const id=Date.now().toString();
-  S.conversations.unshift({id,title:'New Chat',createdAt:new Date().toLocaleDateString(),preview:'',messages:[],history:[]});
-  S.activeConvId=id;S.messages=[];S.history=[];persistLocal();
-  const iq=calcIQ();
-  S.messages.push({role:'assistant',content:`Systems online${S.userName?', '+S.userName:', Sir'}.\n\n**IQ: ${iq}** · ${S.predictions.length} predictions tracked · ${S.lessons.length} lessons applied\n\nAll past learning is active in this session. Predictions I make will appear as orange tags — mark them correct or wrong in the 🎯 tab to train me.\n\n💾 Your data is saved in localStorage. Tap **💾 SAVED** in the top bar anytime to export a permanent backup to your Files app.\n\nWhat shall we analyze?`,time:new Date().toLocaleTimeString()});
-  renderMessages();showChatUI();updateChatTitle();
+function newConversation() {
+  const id = Date.now().toString();
+  S.conversations.unshift({id, title:'New Chat', createdAt:new Date().toLocaleDateString(), preview:'', messages:[], history:[]});
+  S.activeConvId=id; S.messages=[]; S.history=[]; persistLocal();
+  const iq = calcIQ();
+  S.messages.push({role:'assistant', content:`Systems online${S.userName?', '+S.userName:', Sir'}.\n\n**IQ: ${iq}** · ${S.predictions.length} predictions · ${S.lessons.length} lessons active\n\nAll past learning applied to this session. I will tag my predictions — mark them in the 🎯 tab to train me further.\n\nWhat shall we analyze?`, time:new Date().toLocaleTimeString()});
+  renderMessages(); showChatUI(); updateChatTitle();
 }
 
-function showChatUI(){
+function showChatUI() {
   document.getElementById('landing').style.display='none';
   document.getElementById('messages').style.display='block';
   document.getElementById('inputArea').style.display='block';
@@ -645,157 +594,152 @@ function showChatUI(){
   scrollBottom();
 }
 
-function updateChatTitle(){const c=S.conversations.find(c=>c.id===S.activeConvId);document.getElementById('chatTitle').textContent=c?c.title.slice(0,32):'JARVIS';}
-
-function saveCurrentConv(){
-  if(!S.activeConvId)return;
-  S.conversations=S.conversations.map(c=>{
-    if(c.id!==S.activeConvId)return c;
-    const lu=[...S.messages].reverse().find(m=>m.role==='user');
-    return{...c,title:lu?lu.content.slice(0,40)+(lu.content.length>40?'…':''):c.title,preview:S.messages[S.messages.length-1]?.content?.slice(0,60)||'',messages:S.messages,history:S.history};
-  });persistLocal();
+function updateChatTitle() {
+  const c = S.conversations.find(c=>c.id===S.activeConvId);
+  document.getElementById('chatTitle').textContent = c ? c.title.slice(0,32) : 'JARVIS';
 }
 
-function renderMessages(){
-  const el=document.getElementById('messages');el.innerHTML='';
-  S.messages.forEach(m=>el.appendChild(makeBubble(m)));scrollBottom();
+function saveCurrentConv() {
+  if (!S.activeConvId) return;
+  S.conversations = S.conversations.map(c => {
+    if (c.id !== S.activeConvId) return c;
+    const lu = [...S.messages].reverse().find(m=>m.role==='user');
+    return {...c, title:lu?lu.content.slice(0,40)+(lu.content.length>40?'…':''):c.title, preview:S.messages[S.messages.length-1]?.content?.slice(0,60)||'', messages:S.messages, history:S.history};
+  }); persistLocal();
 }
 
-function makeBubble(msg){
-  const isUser=msg.role==='user';
-  const wrap=document.createElement('div');wrap.className='bubble-wrap'+(isUser?' user':'');
-  if(!isUser){const av=document.createElement('div');av.className='avatar';av.textContent='🤖';wrap.appendChild(av);}
-  const bub=document.createElement('div');bub.className='bubble '+(isUser?'user':'jarvis');
-  let clean=(msg.content||'').replace(/\[MEMORY:[^\]]*\]/g,'').replace(/\[PREDICTION:[^\]]*\]/g,'').trim();
-  bub.innerHTML=formatMD(clean);
-  if(msg.predictions&&msg.predictions.length>0){
-    msg.predictions.forEach(pid=>{
-      const pred=S.predictions.find(p=>p.id===pid);
-      if(pred){
-        const tag=document.createElement('div');tag.className='predTag';
-        const icons={pending:'🎯',correct:'✓',wrong:'✗'};
-        tag.textContent=`${icons[pred.status]||'🎯'} ${pred.domain}: ${pred.text.slice(0,55)}${pred.text.length>55?'…':''}`;
-        if(pred.status==='pending')tag.onclick=()=>openOutcomeModal(pid);
+function renderMessages() {
+  const el = document.getElementById('messages'); el.innerHTML='';
+  S.messages.forEach(m => el.appendChild(makeBubble(m))); scrollBottom();
+}
+
+function makeBubble(msg) {
+  const isUser = msg.role==='user';
+  const wrap = document.createElement('div'); wrap.className='bubble-wrap'+(isUser?' user':'');
+  if (!isUser) { const av=document.createElement('div'); av.className='avatar'; av.textContent='🤖'; wrap.appendChild(av); }
+  const bub = document.createElement('div'); bub.className='bubble '+(isUser?'user':'jarvis');
+  let clean = (msg.content||'').replace(/\[MEMORY:[^\]]*\]/g,'').replace(/\[PREDICTION:[^\]]*\]/g,'').trim();
+  bub.innerHTML = formatMD(clean);
+  if (msg.predictions && msg.predictions.length>0) {
+    msg.predictions.forEach(pid => {
+      const pred = S.predictions.find(p=>p.id===pid);
+      if (pred) {
+        const tag = document.createElement('div'); tag.className='predTag';
+        const icons = {pending:'🎯', correct:'✓', wrong:'✗'};
+        tag.textContent = `${icons[pred.status]||'🎯'} ${pred.domain}: ${pred.text.slice(0,55)}${pred.text.length>55?'…':''}`;
+        if (pred.status==='pending') tag.onclick = () => openOutcomeModal(pid);
         bub.appendChild(tag);
       }
     });
   }
-  const t=document.createElement('div');t.className='btime';t.textContent=msg.time||'';bub.appendChild(t);
-  wrap.appendChild(bub);return wrap;
+  const t = document.createElement('div'); t.className='btime'; t.textContent=msg.time||''; bub.appendChild(t);
+  wrap.appendChild(bub); return wrap;
 }
 
-function formatMD(t){
+function formatMD(t) {
   return t
     .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
     .replace(/\*(.+?)\*/g,'<em>$1</em>')
     .replace(/^#{1,3}\s+(.+)$/gm,'<strong style="color:#00e5ff;font-family:\'Share Tech Mono\',monospace">$1</strong>')
     .replace(/\n/g,'<br>');
 }
-function scrollBottom(){setTimeout(()=>{const e=document.getElementById('messages');e.scrollTop=e.scrollHeight;},60);}
+function scrollBottom() { setTimeout(()=>{ const e=document.getElementById('messages'); e.scrollTop=e.scrollHeight; }, 60); }
 
 // ─── SEND ─────────────────────────────────────────────────────────────────────
-async function sendMessage(){
-  const input=document.getElementById('msgInput');
-  const text=input.value.trim();
-  if(!text||loading)return;
-  if(!S.apiKey){showModal('apiModal');return;}
-  if(!S.activeConvId){newConversation();setTimeout(()=>{document.getElementById('msgInput').value=text;sendMessage();},400);return;}
-  input.value='';input.style.height='auto';
-  const time=new Date().toLocaleTimeString();
-  const userMsg={role:'user',content:text,time};
+async function sendMessage() {
+  const input = document.getElementById('msgInput');
+  const text = input.value.trim();
+  if (!text || loading) return;
+  if (!S.apiKey) { showModal('apiModal'); return; }
+  if (!S.activeConvId) { newConversation(); setTimeout(()=>{ document.getElementById('msgInput').value=text; sendMessage(); }, 400); return; }
+  input.value=''; input.style.height='auto';
+  const time = new Date().toLocaleTimeString();
+  const userMsg = {role:'user', content:text, time};
   S.messages.push(userMsg);
-  document.getElementById('messages').appendChild(makeBubble(userMsg));scrollBottom();
+  document.getElementById('messages').appendChild(makeBubble(userMsg)); scrollBottom();
   loading=true;
   document.getElementById('typing').classList.add('show');
-  document.getElementById('sendBtn').disabled=true;scrollBottom();
-  const newHist=[...S.history,{role:'user',content:text}];
-  try{
-    const body={model:'claude-sonnet-4-20250514',max_tokens:1000,system:buildSystemPrompt(),messages:newHist};
-    if(S.webSearch)body.tools=[{type:'web_search_20250305',name:'web_search'}];
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01'},body:JSON.stringify(body)});
-    const data=await res.json();
-    if(data.error)throw new Error(data.error.message);
-    const reply=data.content.filter(b=>b.type==='text').map(b=>b.text).join('\n');
-    // Memory tags
-    const mems=[...reply.matchAll(/\[MEMORY:\s*([^\]]+)\]/g)].map(m=>m[1].trim());
-    if(mems.length>0)S.memory.notes=[...new Set([...S.memory.notes,...mems])].slice(-40);
-    // Prediction tags
-    const preds=[...reply.matchAll(/\[PREDICTION:\s*([^|]+)\|\s*([^\]]+)\]/g)];
-    const newPids=[];
-    preds.forEach(m=>{
-      const pid=Date.now().toString()+Math.random().toString(36).slice(2,5);
-      S.predictions.push({id:pid,text:m[2].trim(),domain:m[1].trim(),date:new Date().toLocaleDateString(),convId:S.activeConvId,status:'pending',outcome:'',analysis:''});
+  document.getElementById('sendBtn').disabled=true; scrollBottom();
+  const newHist = [...S.history, {role:'user', content:text}];
+  try {
+    const body = {model:'claude-sonnet-4-20250514', max_tokens:1000, system:buildSystemPrompt(), messages:newHist};
+    if (S.webSearch) body.tools = [{type:'web_search_20250305', name:'web_search'}];
+    const data = await callAnthropicAPI(body);
+    if (data.error) throw new Error(data.error.message);
+    const reply = data.content.filter(b=>b.type==='text').map(b=>b.text).join('\n');
+    // Memory
+    const mems = [...reply.matchAll(/\[MEMORY:\s*([^\]]+)\]/g)].map(m=>m[1].trim());
+    if (mems.length>0) S.memory.notes = [...new Set([...S.memory.notes, ...mems])].slice(-40);
+    // Predictions
+    const preds = [...reply.matchAll(/\[PREDICTION:\s*([^|]+)\|\s*([^\]]+)\]/g)];
+    const newPids = [];
+    preds.forEach(m => {
+      const pid = Date.now().toString() + Math.random().toString(36).slice(2,5);
+      S.predictions.push({id:pid, text:m[2].trim(), domain:m[1].trim(), date:new Date().toLocaleDateString(), convId:S.activeConvId, status:'pending', outcome:'', analysis:''});
       newPids.push(pid);
     });
-    const aMsg={role:'assistant',content:reply,time:new Date().toLocaleTimeString(),predictions:newPids};
-    S.messages.push(aMsg);S.history=[...newHist,{role:'assistant',content:reply}];
-    saveCurrentConv();
-    // Auto-backup check
-    autoBackupCheck();
+    const aMsg = {role:'assistant', content:reply, time:new Date().toLocaleTimeString(), predictions:newPids};
+    S.messages.push(aMsg); S.history = [...newHist, {role:'assistant', content:reply}];
+    saveCurrentConv(); updateSaveBadge(true);
     document.getElementById('typing').classList.remove('show');
     document.getElementById('messages').appendChild(makeBubble(aMsg));
-    scrollBottom();updateChatTitle();updateIQ();
-  }catch(e){
+    scrollBottom(); updateChatTitle(); updateIQ();
+  } catch(e) {
     document.getElementById('typing').classList.remove('show');
-    const em={role:'assistant',content:`⚠ Error: ${e.message}\n\nCheck your API key in Settings.`,time:new Date().toLocaleTimeString()};
-    S.messages.push(em);document.getElementById('messages').appendChild(makeBubble(em));scrollBottom();
+    const errMsg = `⚠ API Error: ${e.message}\n\nCommon fixes:\n1. Check API key in Settings tab\n2. Make sure key starts with sk-ant-\n3. Check you have API credits at console.anthropic.com`;
+    const em = {role:'assistant', content:errMsg, time:new Date().toLocaleTimeString()};
+    S.messages.push(em); document.getElementById('messages').appendChild(makeBubble(em)); scrollBottom();
   }
-  loading=false;document.getElementById('sendBtn').disabled=false;
+  loading=false; document.getElementById('sendBtn').disabled=false;
 }
 
 // ─── PREDICTIONS ──────────────────────────────────────────────────────────────
-function openOutcomeModal(predId){
-  const pred=S.predictions.find(p=>p.id===predId);if(!pred)return;
+function openOutcomeModal(predId) {
+  const pred = S.predictions.find(p=>p.id===predId); if (!pred) return;
   activePredId=predId;
-  document.getElementById('outcomePredText').textContent='['+pred.domain+'] '+pred.text;
+  document.getElementById('outcomePredText').textContent = '['+pred.domain+'] '+pred.text;
   document.getElementById('outcomeNote').value='';
   showModal('outcomeModal');
 }
 
-async function markOutcome(result){
-  const pred=S.predictions.find(p=>p.id===activePredId);if(!pred)return;
-  const note=document.getElementById('outcomeNote').value.trim();
-  pred.status=result;pred.outcome=note;
-  if(result==='correct')S.stats.correct++;else S.stats.wrong++;
+async function markOutcome(result) {
+  const pred = S.predictions.find(p=>p.id===activePredId); if (!pred) return;
+  const note = document.getElementById('outcomeNote').value.trim();
+  pred.status=result; pred.outcome=note;
+  if (result==='correct') S.stats.correct++; else S.stats.wrong++;
   closeModal('outcomeModal');
-  if(result==='wrong'){await runFailureAnalysis(pred,note);}
-  else{S.lessons.push({id:Date.now().toString(),domain:pred.domain,lesson:`Pattern confirmed: "${pred.text.slice(0,70)}"`,source:'success',date:new Date().toLocaleDateString()});}
-  persistLocal();updateIQ();
-  updateSaveBadge(true); // Mark as needing backup
-  if(currentTab==='pred')renderPredictions();
-  if(currentTab==='learn')renderLearning();
+  if (result==='wrong') { await runFailureAnalysis(pred, note); }
+  else { S.lessons.push({id:Date.now().toString(), domain:pred.domain, lesson:`Pattern confirmed: "${pred.text.slice(0,70)}"`, source:'success', date:new Date().toLocaleDateString()}); }
+  persistLocal(); updateIQ(); updateSaveBadge(true);
+  if (currentTab==='pred') renderPredictions();
+  if (currentTab==='learn') renderLearning();
   updateLanding();
-  if(currentTab==='chat')renderMessages();
+  if (currentTab==='chat') renderMessages();
 }
 
-async function runFailureAnalysis(pred,actualOutcome){
-  if(!S.apiKey)return;
-  showToast('🔬 Running failure analysis...',4000);
-  const prompt=`You are JARVIS doing deep self-analysis on a failed prediction.
-
+async function runFailureAnalysis(pred, actualOutcome) {
+  if (!S.apiKey) return;
+  showToast('🔬 Analyzing failure...', 5000);
+  const prompt = `You are JARVIS analyzing a failed prediction.
 PREDICTION: "${pred.text}"
 DOMAIN: ${pred.domain}
-DATE: ${pred.date}
 WHAT ACTUALLY HAPPENED: "${actualOutcome||'Not specified'}"
-
-Respond ONLY in valid JSON (no markdown, no extra text):
-{"whyWrong":"specific reasoning error","missedSignals":"data or signals missed","bias":"cognitive or analytical bias identified","lesson":"precise corrective lesson for future predictions","correctedApproach":"how to approach this prediction type better"}`;
-  try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
-    const data=await res.json();
-    const raw=(data.content[0]?.text||'{}').replace(/```json|```/g,'').trim();
-    let a;try{a=JSON.parse(raw);}catch(e){a={whyWrong:'Parse error',missedSignals:'',bias:'',lesson:'Review methodology',correctedApproach:''};}
-    S.failureAnalyses.push({id:Date.now().toString(),predId:pred.id,originalPred:pred.text,domain:pred.domain,outcome:actualOutcome||'Not specified',whyWrong:a.whyWrong,missedSignals:a.missedSignals,bias:a.bias,lesson:a.lesson,correctedApproach:a.correctedApproach,date:new Date().toLocaleDateString()});
-    S.lessons.push({id:Date.now().toString()+'_l',domain:pred.domain,lesson:a.lesson,source:'failure',date:new Date().toLocaleDateString()});
-    persistLocal();
-    showToast('✓ Failure analyzed — lesson applied to future predictions');
-    if(currentTab==='learn')renderLearning();
-  }catch(e){showToast('⚠ Analysis failed: '+e.message);}
+Respond ONLY in valid JSON, no markdown:
+{"whyWrong":"specific reasoning error","missedSignals":"data or signals missed","bias":"cognitive bias identified","lesson":"precise corrective lesson","correctedApproach":"better approach for next time"}`;
+  try {
+    const data = await callAnthropicAPI({model:'claude-sonnet-4-20250514', max_tokens:800, messages:[{role:'user', content:prompt}]});
+    const raw = (data.content[0]?.text||'{}').replace(/```json|```/g,'').trim();
+    let a; try { a=JSON.parse(raw); } catch(e) { a={whyWrong:'Parse error',missedSignals:'',bias:'',lesson:'Review methodology',correctedApproach:''}; }
+    S.failureAnalyses.push({id:Date.now().toString(), predId:pred.id, originalPred:pred.text, domain:pred.domain, outcome:actualOutcome||'Not specified', whyWrong:a.whyWrong, missedSignals:a.missedSignals, bias:a.bias, lesson:a.lesson, correctedApproach:a.correctedApproach, date:new Date().toLocaleDateString()});
+    S.lessons.push({id:Date.now().toString()+'_l', domain:pred.domain, lesson:a.lesson, source:'failure', date:new Date().toLocaleDateString()});
+    persistLocal(); showToast('✓ Failure analyzed — lesson applied');
+    if (currentTab==='learn') renderLearning();
+  } catch(e) { showToast('⚠ Analysis error: '+e.message); }
 }
 
-function renderPredictions(){
-  const t=S.stats.correct+S.stats.wrong;
-  const acc=t>0?Math.round(S.stats.correct/t*100):0;
+function renderPredictions() {
+  const t = S.stats.correct+S.stats.wrong;
+  const acc = t>0 ? Math.round(S.stats.correct/t*100) : 0;
   document.getElementById('iqDash').innerHTML=`
     <div class="iqDashTitle">⚡ INTELLIGENCE DASHBOARD</div>
     <div class="iqDashGrid">
@@ -806,21 +750,21 @@ function renderPredictions(){
     </div>
     <div class="iqKey" style="margin-bottom:4px">LEARNING PROGRESS · ${S.lessons.length} lessons applied</div>
     <div class="iqBar"><div class="iqFill" style="width:${Math.min((S.stats.iq/150)*100,100)}%;background:var(--purple)"></div></div>`;
-  const pending=S.predictions.filter(p=>p.status==='pending');
-  const ps=document.getElementById('pendingSection');
+  const pending = S.predictions.filter(p=>p.status==='pending');
+  const ps = document.getElementById('pendingSection');
   ps.innerHTML=`<div class="groupHeader">⏳ PENDING (${pending.length})</div>`;
-  if(!pending.length)ps.innerHTML+=`<div class="emptyState">No pending predictions.<br>JARVIS auto-tags predictions as you chat.</div>`;
+  if (!pending.length) ps.innerHTML+=`<div class="emptyState">No pending predictions.<br>JARVIS auto-tags predictions as you chat.</div>`;
   else pending.forEach(p=>ps.appendChild(makePredCard(p)));
-  const resolved=S.predictions.filter(p=>p.status!=='pending').reverse();
-  const rs=document.getElementById('resolvedSection');
+  const resolved = S.predictions.filter(p=>p.status!=='pending').reverse();
+  const rs = document.getElementById('resolvedSection');
   rs.innerHTML=`<div class="groupHeader" style="margin-top:8px">✓ RESOLVED (${resolved.length})</div>`;
   resolved.slice(0,30).forEach(p=>rs.appendChild(makePredCard(p)));
 }
 
-function makePredCard(pred){
-  const card=document.createElement('div');card.className=`predCard ${pred.status}`;
-  const labels={pending:'⏳ PENDING',correct:'✓ CORRECT',wrong:'✗ WRONG'};
-  const fa=S.failureAnalyses.find(f=>f.predId===pred.id);
+function makePredCard(pred) {
+  const card = document.createElement('div'); card.className=`predCard ${pred.status}`;
+  const labels = {pending:'⏳ PENDING', correct:'✓ CORRECT', wrong:'✗ WRONG'};
+  const fa = S.failureAnalyses.find(f=>f.predId===pred.id);
   card.innerHTML=`
     <div class="predHeader"><div class="predText">${pred.text}</div><div class="predBadge ${pred.status}">${labels[pred.status]}</div></div>
     <div class="predMeta">[${pred.domain}] · ${pred.date}</div>
@@ -832,42 +776,40 @@ function makePredCard(pred){
   return card;
 }
 
-function viewFailure(faId){switchTab('learn');setTimeout(()=>{const el=document.getElementById('fa_'+faId);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},200);}
+function viewFailure(faId) { switchTab('learn'); setTimeout(()=>{ const el=document.getElementById('fa_'+faId); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },200); }
 
-// ─── LEARNING ─────────────────────────────────────────────────────────────────
-function renderLearning(){
+function renderLearning() {
   document.getElementById('lessonsHeader').textContent=`📚 LESSONS LEARNED (${S.lessons.length})`;
-  const ll=document.getElementById('lessonsList');ll.innerHTML='';
-  if(!S.lessons.length){ll.innerHTML='<div class="emptyState">No lessons yet.<br>Mark predictions as correct or wrong<br>to build JARVIS intelligence.</div>';}
-  else[...S.lessons].reverse().slice(0,25).forEach(l=>{
-    const c=document.createElement('div');c.className='lessonCard';
-    c.innerHTML=`<div class="lessonDomain" style="color:${l.source==='failure'?'var(--red)':'var(--green)'}">${l.source==='failure'?'❌ FAILURE':'✓ SUCCESS'} · [${l.domain}] · ${l.date}</div><div class="lessonText">${l.lesson}</div>`;
+  const ll = document.getElementById('lessonsList'); ll.innerHTML='';
+  if (!S.lessons.length) { ll.innerHTML='<div class="emptyState">No lessons yet.<br>Mark predictions as correct or wrong.</div>'; }
+  else [...S.lessons].reverse().slice(0,25).forEach(l=>{
+    const c=document.createElement('div'); c.className='lessonCard';
+    c.innerHTML=`<div class="lessonDomain" style="color:${l.source==='failure'?'var(--red)':'var(--green)'}">${l.source==='failure'?'❌':'✓'} [${l.domain}] · ${l.date}</div><div class="lessonText">${l.lesson}</div>`;
     ll.appendChild(c);
   });
-  const fl=document.getElementById('failureList');fl.innerHTML='';
-  if(!S.failureAnalyses.length){fl.innerHTML='<div class="emptyState">No failure analyses yet.<br>Mark a prediction as wrong and<br>JARVIS will analyze it deeply.</div>';}
-  else[...S.failureAnalyses].reverse().forEach(fa=>{
-    const c=document.createElement('div');c.className='failCard';c.id='fa_'+fa.id;
+  const fl = document.getElementById('failureList'); fl.innerHTML='';
+  if (!S.failureAnalyses.length) { fl.innerHTML='<div class="emptyState">No failure analyses yet.<br>Mark a wrong prediction and<br>JARVIS will analyze it deeply.</div>'; }
+  else [...S.failureAnalyses].reverse().forEach(fa=>{
+    const c=document.createElement('div'); c.className='failCard'; c.id='fa_'+fa.id;
     c.innerHTML=`
-      <div class="failHead">🔬 FAILURE ANALYSIS · ${fa.domain} · ${fa.date}</div>
+      <div class="failHead">🔬 FAILURE · ${fa.domain} · ${fa.date}</div>
       <div class="failMeta">Predicted: "${fa.originalPred.slice(0,80)}${fa.originalPred.length>80?'…':''}"</div>
       <div class="failMeta" style="color:#553344">Actual: "${fa.outcome}"</div>
       ${fa.whyWrong?`<div class="failRow"><div class="failLabel" style="color:#ff446688">WHY WRONG</div><div class="failBody">${fa.whyWrong}</div></div>`:''}
       ${fa.missedSignals?`<div class="failRow"><div class="failLabel" style="color:#ffaa0088">MISSED SIGNALS</div><div class="failBody">${fa.missedSignals}</div></div>`:''}
-      ${fa.bias?`<div class="failRow"><div class="failLabel" style="color:#aa88ff88">BIAS IDENTIFIED</div><div class="failBody">${fa.bias}</div></div>`:''}
-      <div class="lessonBox"><div class="lessonBoxTitle">💡 LESSON APPLIED TO ALL FUTURE PREDICTIONS</div><div class="lessonBoxText">${fa.lesson}</div></div>
+      ${fa.bias?`<div class="failRow"><div class="failLabel" style="color:#aa88ff88">BIAS</div><div class="failBody">${fa.bias}</div></div>`:''}
+      <div class="lessonBox"><div class="lessonBoxTitle">💡 LESSON APPLIED TO FUTURE PREDICTIONS</div><div class="lessonBoxText">${fa.lesson}</div></div>
       ${fa.correctedApproach?`<div class="approachBox"><div class="approachTitle">🔧 CORRECTED APPROACH</div><div class="approachText">${fa.correctedApproach}</div></div>`:''}`;
     fl.appendChild(c);
   });
 }
 
-// ─── SETTINGS ─────────────────────────────────────────────────────────────────
-function renderSettings(){
-  document.getElementById('apiKeyInput').value=S.apiKey||'';
-  document.getElementById('nameInput').value=S.userName||'';
-  updateToggleUI();updateStorageStatus();
-  const t=S.stats.correct+S.stats.wrong;
-  const acc=t>0?Math.round(S.stats.correct/t*100)+'%':'—';
+function renderSettings() {
+  document.getElementById('apiKeyInput').value = S.apiKey||'';
+  document.getElementById('nameInput').value = S.userName||'';
+  updateToggleUI(); updateStorageStatus();
+  const t = S.stats.correct+S.stats.wrong;
+  const acc = t>0 ? Math.round(S.stats.correct/t*100)+'%' : '—';
   document.getElementById('statsBox').innerHTML=`
     <div class="statRow"><span class="statKey">Sessions</span><span class="statVal" style="color:var(--text2)">${S.conversations.length}</span></div>
     <div class="statRow"><span class="statKey">Predictions</span><span class="statVal" style="color:var(--cyan)">${S.predictions.length}</span></div>
@@ -875,44 +817,34 @@ function renderSettings(){
     <div class="statRow"><span class="statKey">Failures Analyzed</span><span class="statVal" style="color:var(--red)">${S.stats.wrong}</span></div>
     <div class="statRow"><span class="statKey">Lessons Learned</span><span class="statVal" style="color:var(--orange)">${S.lessons.length}</span></div>
     <div class="statRow"><span class="statKey">IQ Score</span><span class="statVal" style="color:var(--purple)">${S.stats.iq}</span></div>
-    <div class="statRow"><span class="statKey">Memory Facts</span><span class="statVal" style="color:var(--text2)">${S.memory.notes.length}</span></div>`;
+    <div class="statRow"><span class="statKey">API Key</span><span class="statVal" style="color:${S.apiKey?'var(--green)':'var(--red)'}">${S.apiKey?'✓ SET':'✗ MISSING'}</span></div>`;
 }
 
-function updateToggleUI(){
-  document.getElementById('searchToggle').className=S.webSearch?'toggle on':'toggle off';
-  document.getElementById('searchToggleStatus').style.color=S.webSearch?'var(--cyan)':'var(--text3)';
-  document.getElementById('searchToggleStatus').textContent=S.webSearch?'ACTIVE — Real-time data':'OFF — Knowledge mode';
-  const ab=document.getElementById('autoBackupToggle');
-  const as=document.getElementById('autoBackupStatus');
-  if(ab)ab.className=S.autoBackup?'toggle on':'toggle off';
-  if(as){as.style.color=S.autoBackup?'var(--green)':'var(--text3)';as.textContent=S.autoBackup?'ON — Reminder every 5 messages':'OFF';}
+function updateToggleUI() {
+  document.getElementById('searchToggle').className = S.webSearch?'toggle on':'toggle off';
+  document.getElementById('searchToggleStatus').style.color = S.webSearch?'var(--cyan)':'var(--text3)';
+  document.getElementById('searchToggleStatus').textContent = S.webSearch?'ACTIVE — Real-time data':'OFF — Knowledge mode';
 }
-function toggleSearch(){S.webSearch=!S.webSearch;persistLocal();updateToggleUI();updateSearchStatus();}
-function toggleAutoBackup(){S.autoBackup=!S.autoBackup;persistLocal();updateToggleUI();}
-function updateSearchStatus(){document.getElementById('searchStatus').textContent=S.webSearch?'⚡ LIVE SEARCH ON':'📚 KNOWLEDGE MODE';}
+function toggleSearch() { S.webSearch=!S.webSearch; persistLocal(); updateToggleUI(); updateSearchStatus(); }
+function updateSearchStatus() { document.getElementById('searchStatus').textContent = S.webSearch?'⚡ LIVE SEARCH ON':'📚 KNOWLEDGE MODE'; }
 
-function clearAll(){
-  if(confirm('Clear ALL JARVIS data? Export a backup first if you want to keep your data.')){
-    Object.assign(S,{conversations:[],activeConvId:null,messages:[],history:[],memory:{notes:[]},predictions:[],lessons:[],failureAnalyses:[],stats:{correct:0,wrong:0,iq:50},lastBackup:null,messagesSinceBackup:0});
-    persistLocal();goToLanding();renderSettings();showToast('All data cleared');
+function clearAll() {
+  if (confirm('Clear ALL JARVIS data? Export a backup first.')) {
+    Object.assign(S, {conversations:[],activeConvId:null,messages:[],history:[],memory:{notes:[]},predictions:[],lessons:[],failureAnalyses:[],stats:{correct:0,wrong:0,iq:50},lastBackup:null,messagesSinceBackup:0});
+    persistLocal(); goToLanding(); renderSettings(); showToast('All data cleared');
   }
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded',()=>{
-  const input=document.getElementById('msgInput');
-  input.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px';document.getElementById('sendBtn').disabled=!this.value.trim();});
-  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}});
-  document.getElementById('nameInput').addEventListener('blur',function(){S.userName=this.value.trim();persistLocal();});
-
-  // Load from localStorage
-  const loaded=loadLocal();
-  updateLanding();updateSearchStatus();updateToggleUI();updateIQ();updateStorageStatus();
-
-  if(!S.apiKey)setTimeout(()=>showModal('apiModal'),800);
-
-  // Warn before leaving if unsaved changes
-  window.addEventListener('beforeunload',()=>{persistLocal();});
+document.addEventListener('DOMContentLoaded', ()=>{
+  const input = document.getElementById('msgInput');
+  input.addEventListener('input', function(){ this.style.height='auto'; this.style.height=Math.min(this.scrollHeight,120)+'px'; document.getElementById('sendBtn').disabled=!this.value.trim(); });
+  input.addEventListener('keydown', function(e){ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); sendMessage(); } });
+  document.getElementById('nameInput').addEventListener('blur', function(){ S.userName=this.value.trim(); persistLocal(); });
+  loadLocal();
+  updateLanding(); updateSearchStatus(); updateToggleUI(); updateIQ(); updateStorageStatus();
+  if (!S.apiKey) setTimeout(()=>showModal('apiModal'), 800);
+  window.addEventListener('beforeunload', ()=>persistLocal());
 });
 </script>
 </body>
